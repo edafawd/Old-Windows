@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Browser x86 Emulator (v86) - Windows Demo</title>
+    <style>
+        body { margin:0; background:#000; font-family:Segoe UI, sans-serif; color:white; }
+        #screen_container { margin: 20px auto; border: 4px solid #333; background:#000; }
+        #controls { text-align:center; padding:10px; }
+    </style>
+</head>
+<body>
+    <h1 style="text-align:center; margin:20px;">v86 - x86 Emulator in Browser</h1>
+    <p style="text-align:center;">This can boot old Windows (95/98/2000) or Linux. Full Windows 11 is not supported.</p>
+    
+    <div id="controls">
+        <button onclick="startEmulator()">Start Emulator (Windows 98 Demo)</button>
+    </div>
+
+    <div id="screen_container"></div>
+
+    <script src="https://copy.sh/v86/build/libv86.js"></script>
+    <script>
+        let emulator = null;
+
+        function startEmulator() {
+            const container = document.getElementById("screen_container");
+            container.innerHTML = '<canvas id="screen" style="display:block; margin:auto;"></canvas>';
+
+            emulator = new V86({
+                wasm_path: "https://copy.sh/v86/build/v86.wasm",
+                screen_container: document.getElementById("screen_container"),
+                bios: {
+                    url: "https://copy.sh/v86/bios/seabios.bin",
+                },
+                vga_bios: {
+                    url: "https://copy.sh/v86/bios/vgabios.bin",
+                },
+                cdrom: {
+                    url: "https://copy.sh/v86/images/win98.img",  // Example: Windows 98 image (small & works)
+                },
+                autostart: true,
+                memory_size: 256 * 1024 * 1024,   // 256 MB
+                vga_memory_size: 32 * 1024 * 1024,
+            });
+
+            console.log("Emulator started - waiting for boot...");
+        }
+    </script>
+</body>
+</html>
